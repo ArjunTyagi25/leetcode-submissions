@@ -9,22 +9,25 @@ class Node:
 from typing import Optional
 class Solution:
     def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
-        old_to_new_nodes = {}
+        if not node:
+            return None
+            
+        old_to_new = {}
 
-        def rec(n):
-            if not n:
-                return None
-            if n in old_to_new_nodes:
-                return old_to_new_nodes[n]
+        def dfs(oldNode):
+            if oldNode in old_to_new:
+                return
 
-            copy = Node(n.val)
-            old_to_new_nodes[n] = copy
+            newNode = Node(oldNode.val)
+            old_to_new[oldNode] = newNode
+            for neighbor in oldNode.neighbors:
+                dfs(neighbor)
 
-            for neighbor in n.neighbors:
-                copy.neighbors.append(rec(neighbor))
+        dfs(node)
 
-            return copy
+        for oldNode, newNode in old_to_new.items():
+            for neighbor in oldNode.neighbors:
+                newNode.neighbors.append(old_to_new[neighbor])
 
-        return rec(node)
-
+        return old_to_new[node]
         
