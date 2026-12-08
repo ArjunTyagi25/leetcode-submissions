@@ -6,10 +6,10 @@ class Solution:
         while L<R:
             M = (L+R)//2
 
-            if nums[M] > target:
-                R = M
-            elif nums[M] < target:
+            if nums[M] < target:
                 L = M + 1
+            elif nums[M] > target:
+                R = M
             else:
                 start = M
                 R = M
@@ -21,10 +21,11 @@ class Solution:
         while L<R:
             M = (L+R)//2
 
-            if target < nums[M]:
+            if nums[M] > target:
                 R = M
             else:
-                L = M + 1
                 end = M
-
+                L = M + 1
+        
         return [start, end]
+    
