@@ -1,18 +1,15 @@
 class Solution:
     def validPalindrome(self, s: str) -> bool:
-        isDeleted = False
-        def checkPalindrome(L, R):
-            nonlocal isDeleted
-            if L >= R:
+        def checkPalindrome(i, j, isDeleted):
+            if j < i:
                 return True
 
-            if s[L] == s[R]:
-                return checkPalindrome(L+1, R-1)
+            if s[i] == s[j]:
+                return checkPalindrome(i+1, j-1, isDeleted)
             else:
                 if isDeleted:
                     return False
                 else:
-                    isDeleted = True
-                    return checkPalindrome(L+1, R) or checkPalindrome(L, R-1)
+                    return checkPalindrome(i+1, j, True) or checkPalindrome(i, j-1, True)
 
-        return checkPalindrome(0, len(s)-1)  
+        return checkPalindrome(0, len(s)-1, False)
